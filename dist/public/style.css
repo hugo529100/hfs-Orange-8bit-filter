@@ -800,7 +800,8 @@
 :root[data-orange-filter] .theme-dark .dialog,
 :root[data-orange-filter] .theme-dark .menu,
 :root[data-orange-filter] .theme-dark .popup {
-    background-color: var(--bg) !important;
+    /*background-color: var(--bg) !important;*/
+    background-color: var(--bg);
     color: var(--text) !important;
     border-color: var(--focus-color) !important;
 }

@@ -62,7 +62,7 @@
             level: 4,
             effect: 0,
             color: 'orange',
-            scope: 1
+            scope: 0
         };
         
         if (!isLocalStorageSupported()) return defaultConfig;
