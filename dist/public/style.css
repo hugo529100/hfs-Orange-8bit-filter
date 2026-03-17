@@ -333,17 +333,17 @@
 :root[data-orange-filter][data-color-filter="orange"] .theme-dark * {
     --bg: rgba(8, 5, 0, 0.74);
     --text: #ff9900;
-    --good-contrast: #ff9900be;
+    --good-contrast: #ff9900;
     --button-bg-hover: #ff99002b;
     --button-text: #ff9900;
     --button-bg: #16141100;
     color-scheme: dark;
     --ghost-contrast: #ff99002b;
-    --faint-contrast: #ff99007b;
-    --mild-contrast: #ff99007d;
+    --faint-contrast: #ff990048;
+    --mild-contrast: #ff990070;
     --comment-contrast: #ff99007a;
     --grid-contrast: #ff990055;
-    --focus-color: #ff9900b8;
+    --focus-color: #ff990079;
     --text-high-contrast: #ff9900;
     --success: #0b0a09ab;
     --warning: #43270bab;
@@ -356,7 +356,7 @@
 :root[data-orange-filter][data-color-filter="yellow-green"] .theme-dark * {
     --bg: rgba(10, 12, 0, 0.74);
     --text: #b6ce00;
-    --good-contrast: #b6ce00be;
+    --good-contrast: #b6ce00;
     --button-bg-hover: #b9ce002b;
     --button-text: #b6ce00;
     --button-bg: #18191100;
@@ -379,7 +379,7 @@
 :root[data-orange-filter][data-color-filter="blue-green"] .theme-dark * {
     --bg: rgba(0, 5, 8, 0.74);
     --text: #00eaa0;
-    --good-contrast: #00eaa0be;
+    --good-contrast: #00eaa0;
     --button-bg-hover: #00eaa02b;
     --button-text: #00eaa0;
     --button-bg: #11161800;
@@ -402,7 +402,7 @@
 :root[data-orange-filter][data-color-filter="pure-red"] .theme-dark * {
     --bg: rgba(8, 0, 0, 0.74);
     --text: #ff0000;
-    --good-contrast: #ff0000be;
+    --good-contrast: #ff0000;
     --button-bg-hover: #ff00002b;
     --button-text: #ff0000;
     --button-bg: #16111100;
@@ -425,7 +425,7 @@
 :root[data-orange-filter][data-color-filter="black-white"] .theme-dark * {
     --bg: rgba(0, 0, 0, 0.74);
     --text: #ffffff;
-    --good-contrast: #ffffffbe;
+    --good-contrast: #ffffff;
     --button-bg-hover: #ffffff2b;
     --button-text: #ffffff;
     --button-bg: #2a2a2a00;
