@@ -71,7 +71,6 @@
             const stored = localStorage.getItem(STORAGE_KEY);
             if (stored) {
                 const parsed = JSON.parse(stored);
-                // 確保舊配置兼容新格式
                 if (parsed.scope === undefined) {
                     parsed.scope = parsed.level === 0 ? 0 : 1;
                 }
@@ -152,10 +151,8 @@
     let currentConfig = getStoredConfig();
 
     function applyConfig(config, updateUI = true) {
-        // 保存當前配置
         currentConfig = {...config};
         
-        // 如果 scope 為 0，關閉所有效果
         if (config.scope === 0) {
             svg.innerHTML = '';
             document.documentElement.removeAttribute('data-orange-filter');
@@ -167,20 +164,17 @@
             document.documentElement.removeAttribute('data-color-filter');
             document.documentElement.removeAttribute('data-filter-scope');
         } else {
-            // 只有在 scope 不為 0 時才應用 filter
             svg.innerHTML = buildFilter(config.level, config.effect, config.color);
             document.documentElement.setAttribute('data-orange-filter', 'true');
             document.documentElement.setAttribute('data-color-filter', config.color);
             document.documentElement.setAttribute('data-filter-scope', config.scope.toString());
             
-            // 清除所有效果屬性
             document.documentElement.removeAttribute('data-scanlines-effect');
             document.documentElement.removeAttribute('data-grid-effect');
             document.documentElement.removeAttribute('data-dotgrid-effect');
             document.documentElement.removeAttribute('data-pixelation-effect');
             document.documentElement.removeAttribute('data-pixel-diag-grid-effect');
             
-            // 設置選擇的效果
             if (config.effect === 1) {
                 document.documentElement.setAttribute('data-scanlines-effect', 'true');
             } else if (config.effect === 2) {
@@ -196,7 +190,6 @@
         
         saveConfig(config);
         
-        // 如果需要，更新UI
         if (updateUI) {
             updateUIFromConfig(config);
         }
@@ -209,24 +202,25 @@
         const scopeSelect = document.getElementById(SCOPE_SELECT_ID);
         
         if (filterSelect && colorSelect && effectSelect && scopeSelect) {
-            // 先設置所有值
             scopeSelect.value = config.scope.toString();
             colorSelect.value = config.color;
+            filterSelect.value = config.level.toString();
+            effectSelect.value = config.effect.toString();
             
-            // 根據 scope 設置其他控件
+            // 获取容器元素
+            const colorContainer = document.getElementById('color-container');
+            const filterContainer = document.getElementById('filter-container');
+            const effectContainer = document.getElementById('effect-container');
+            
+            // 根据 scope 决定是否隐藏
             if (config.scope === 0) {
-                // Filter Off 時，禁用其他控件
-                filterSelect.disabled = true;
-                effectSelect.disabled = true;
-                // 但仍然顯示存儲的值
-                filterSelect.value = config.level.toString();
-                effectSelect.value = config.effect.toString();
+                if (colorContainer) colorContainer.style.display = 'none';
+                if (filterContainer) filterContainer.style.display = 'none';
+                if (effectContainer) effectContainer.style.display = 'none';
             } else {
-                // Filter On 時，啟用其他控件
-                filterSelect.disabled = false;
-                effectSelect.disabled = false;
-                filterSelect.value = config.level.toString();
-                effectSelect.value = config.effect.toString();
+                if (colorContainer) colorContainer.style.display = '';
+                if (filterContainer) filterContainer.style.display = '';
+                if (effectContainer) effectContainer.style.display = '';
             }
         }
     }
@@ -239,7 +233,7 @@
         if (!themeSelect) return;
 
         const controlsHTML = `
-            <div style="margin-bottom: 0.8em;">
+            <div id="scope-container" style="margin-bottom: 0.8em;">
                 <label style="display: block; margin-bottom: 0.2em; font-weight: 500;">Filter Scope:</label>
                 <select id="${SCOPE_SELECT_ID}" style="width: 100%; padding: 0.4em;">
                     <option value="0">Filter Off (All Effects)</option>
@@ -248,7 +242,7 @@
                     <option value="3">Full Range (Including Videos)</option>
                 </select>
             </div>
-            <div style="margin-bottom: 0.8em;">
+            <div id="color-container" style="margin-bottom: 0.8em;">
                 <label style="display: block; margin-bottom: 0.2em; font-weight: 500;">Color Tone:</label>
                 <select id="${COLOR_SELECT_ID}" style="width: 100%; padding: 0.4em;">
                     <option value="orange">ANSI Safety Orange</option>
@@ -258,7 +252,7 @@
                     <option value="black-white">B & W</option>
                 </select>
             </div>
-            <div style="margin-bottom: 0.8em;">
+            <div id="filter-container" style="margin-bottom: 0.8em;">
                 <label style="display: block; margin-bottom: 0.2em; font-weight: 500;">Color Levels:</label>
                 <select id="${FILTER_SELECT_ID}" style="width: 100%; padding: 0.4em;">
                     <option value="4">4 levels (Minimal)</option>
@@ -267,7 +261,7 @@
                     <option value="16">16 levels (Smoother)</option>
                 </select>
             </div>
-            <div style="margin-bottom: 0.8em;">
+            <div id="effect-container" style="margin-bottom: 0.8em;">
                 <label style="display: block; margin-bottom: 0.2em; font-weight: 500;">Overlay Effects:</label>
                 <select id="${EFFECT_SELECT_ID}" style="width: 100%; padding: 0.4em;">
                     <option value="0">None</option>
@@ -287,27 +281,22 @@
         const effectSelect = document.getElementById(EFFECT_SELECT_ID);
         const scopeSelect = document.getElementById(SCOPE_SELECT_ID);
 
-        // 初始設置UI狀態 - 使用currentConfig而不是重新讀取
         updateUIFromConfig(currentConfig);
 
-        // 事件監聽器 - 使用正確的邏輯
         scopeSelect.addEventListener('change', function() {
             const scopeValue = parseInt(this.value);
-            
-            // 更新當前配置
             currentConfig.scope = scopeValue;
             
+            // 直接隐藏或显示容器
+            const colorContainer = document.getElementById('color-container');
+            const filterContainer = document.getElementById('filter-container');
+            const effectContainer = document.getElementById('effect-container');
+            
             if (scopeValue === 0) {
-                // Filter Off: 禁用其他控件，但保持內部配置值
-                filterSelect.disabled = true;
-                effectSelect.disabled = true;
-                // 注意：這裡不修改level和effect的值，只保存當前的
-            } else {
-                // Filter On: 啟用其他控件
-                filterSelect.disabled = false;
-                effectSelect.disabled = false;
+                if (colorContainer) colorContainer.style.display = 'none';
+                if (filterContainer) filterContainer.style.display = 'none';
+                if (effectContainer) effectContainer.style.display = 'none';
                 
-                // 如果之前是Filter Off狀態，使用默認值
                 if (currentConfig.level === 0) {
                     currentConfig.level = 4;
                     filterSelect.value = "4";
@@ -316,9 +305,12 @@
                     currentConfig.effect = 0;
                     effectSelect.value = "0";
                 }
+            } else {
+                if (colorContainer) colorContainer.style.display = '';
+                if (filterContainer) filterContainer.style.display = '';
+                if (effectContainer) effectContainer.style.display = '';
             }
             
-            // 應用配置（不更新UI，避免循環）
             applyConfig(currentConfig, false);
         });
 
@@ -330,29 +322,23 @@
         });
 
         filterSelect.addEventListener('change', function() {
-            if (!filterSelect.disabled) {
-                currentConfig.level = parseInt(this.value);
-                if (currentConfig.scope !== 0) {
-                    applyConfig(currentConfig, false);
-                }
+            currentConfig.level = parseInt(this.value);
+            if (currentConfig.scope !== 0) {
+                applyConfig(currentConfig, false);
             }
         });
 
         effectSelect.addEventListener('change', function() {
-            if (!effectSelect.disabled) {
-                currentConfig.effect = parseInt(this.value);
-                if (currentConfig.scope !== 0) {
-                    applyConfig(currentConfig, false);
-                }
+            currentConfig.effect = parseInt(this.value);
+            if (currentConfig.scope !== 0) {
+                applyConfig(currentConfig, false);
             }
         });
     }
 
     function init() {
-        // 立即應用初始配置
         applyConfig(currentConfig, false);
         
-        // 觀察Options對話框
         const observer = new MutationObserver(() => {
             if (document.querySelector('.dialog-title')?.textContent.includes('Options')) {
                 setTimeout(() => {

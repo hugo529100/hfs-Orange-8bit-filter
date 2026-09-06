@@ -806,7 +806,7 @@
     border-color: var(--focus-color) !important;
 }
 
-/* 確保文字顏色在各種元素上正確應用 */
+/* 確保文字顏色在各種元素上正確應用 
 :root[data-orange-filter] .theme-dark h1,
 :root[data-orange-filter] .theme-dark h2,
 :root[data-orange-filter] .theme-dark h3,
@@ -818,7 +818,7 @@
 :root[data-orange-filter] .theme-dark div,
 :root[data-orange-filter] .theme-dark li {
     color: var(--text) !important;
-}
+}*/
 
 /* 過渡效果 */
 :root[data-orange-filter] .theme-dark .dialog-icon,
