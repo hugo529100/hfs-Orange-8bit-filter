@@ -236,7 +236,7 @@
             <div id="scope-container" style="margin-bottom: 0.8em;">
                 <label style="display: block; margin-bottom: 0.2em; font-weight: 500;">Filter Scope:</label>
                 <select id="${SCOPE_SELECT_ID}" style="width: 100%; padding: 0.4em;">
-                    <option value="0">Filter Off (All Effects)</option>
+                    <option value="0">Filter Off</option>
                     <option value="1">Interface Colors Only</option>
                     <option value="2">Interface + Images</option>
                     <option value="3">Full Range (Including Videos)</option>
