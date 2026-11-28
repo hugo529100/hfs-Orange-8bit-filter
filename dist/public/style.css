@@ -89,14 +89,14 @@
         linear-gradient(45deg, 
             transparent 0%, 
             transparent calc(50% - 0.5px), 
-            rgba(119, 119, 119, 0.46), 
+            color-mix(in srgb, var(--faint-contrast, rgba(119, 119, 119, 0.32)) 67%, transparent), 
             transparent calc(50% + 0.5px), 
             transparent 100%
         ),
         linear-gradient(-45deg, 
             transparent 0%, 
             transparent calc(50% - 0.5px), 
-            rgba(119, 119, 119, 0.46), 
+            color-mix(in srgb, var(--faint-contrast, rgba(119, 119, 119, 0.32)) 67%, transparent), 
             transparent calc(50% + 0.5px), 
             transparent 100%
         );
@@ -104,7 +104,7 @@
     background-repeat: repeat;
     mix-blend-mode: multiply;
     z-index: 2;
-    opacity: 0.9;
+    opacity: 0.45;
 }
 
 /* ====== 斜向45°點陣效果 - 修正版 ====== */
@@ -114,7 +114,7 @@
     position: fixed;
     inset: 0;
     
-    --dot-color: rgba(0, 0, 0, 0.447);
+    --dot-color: color-mix(in srgb, var(--faint-contrast, rgba(0, 0, 0, 0.31)) 67%, transparent);
     --dot-size: 0.6px;
     --spacing: 4px;
     
@@ -156,7 +156,7 @@
     background-repeat: repeat;
     mix-blend-mode: multiply;
     z-index: 2;
-    opacity: 0.6;
+    opacity: 0.3;
 }
 
 /* ====== 塊狀像素化效果 ====== */
@@ -167,18 +167,18 @@
     inset: 0;
     background-image: 
         linear-gradient(
-            rgba(119, 119, 119, 0.46) 1px,
+            color-mix(in srgb, var(--faint-contrast, rgba(119, 119, 119, 0.32)) 67%, transparent) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(119, 119, 119, 0.46) 1px,
+            color-mix(in srgb, var(--faint-contrast, rgba(119, 119, 119, 0.32)) 67%, transparent) 1px,
             transparent 1px
         );
     background-size: 5px 5px;
     mix-blend-mode: multiply;
     z-index: 2;
-    opacity: 0.5;
+    opacity: 0.25;
 }
 
 /* ====== 像素+45°網格效果 (橫向像素 + 純45°網格) ====== */
@@ -193,7 +193,7 @@
             45deg, 
             transparent 0%, 
             transparent calc(50% - 0.5px), 
-            rgba(119, 119, 119, 0.46) 50%, 
+            color-mix(in srgb, var(--faint-contrast, rgba(119, 119, 119, 0.32)) 67%, transparent) 50%, 
             transparent calc(50% + 0.5px), 
             transparent 100%
         ),
@@ -201,7 +201,7 @@
             -45deg, 
             transparent 0%, 
             transparent calc(50% - 0.5px), 
-            rgba(119, 119, 119, 0.46) 50%, 
+            color-mix(in srgb, var(--faint-contrast, rgba(119, 119, 119, 0.32)) 67%, transparent) 50%, 
             transparent calc(50% + 0.5px), 
             transparent 100%
         );
@@ -209,7 +209,7 @@
     background-repeat: repeat;
     mix-blend-mode: multiply;
     z-index: 2;
-    opacity: 0.;
+    opacity: 0.25;
 }
 
 /* 添加過渡效果 */
@@ -343,20 +343,21 @@
     --text: #0a0a10;
     --background: #ffd300ba;
     --background-color: #ffd300;
-    --ghost-contrast: rgb(0 0 0 / 6%);
-    --faint-contrast: #4A2C1Aa6;
-    --faint-contrast-trans: #4A2C1Aa6;
-    --mild-contrast: rgb(0 0 0 / 27%);
+    --ghost-contrast: #c5003c26;
+    --faint-contrast: #c5003ca6;
+    --faint-contrast-trans: #c5003ca6;
+    --mild-contrast: #c5003cb3;
     --comment-contrast: rgb(0 0 0 / 85%);
-    --good-contrast: rgb(0 0 0 / 78%);
-    --grid-contrast: rgb(0 0 0 / 17%);
+    --good-contrast: #c5003c;
+    --grid-contrast: #c5003c73;
     --button-bg: #ffd300e8;
     --button-text: #0a0a10d9;
+    --cp-hot: #c5003c;
     --cp-play-ink: #FFD300;
     --focus-color: #c5003c;
     --link: #c5003c;
     --success: #ffd300d8;
-    --deepprevew: #ffd300;
+    --deepprevew: #1C1B20;
 }
 
 /* ====== Cyberpunk 2077 B（日間＝賽博黃／深青字） ====== */
@@ -367,20 +368,21 @@
     --text: #0a3a40;
     --background: #f3e600ba;
     --background-color: #f3e600;
-    --ghost-contrast: rgb(0 0 0 / 6%);
-    --faint-contrast: #00000060;
-    --faint-contrast-trans: #00000063;
-    --mild-contrast: rgb(0 0 0 / 27%);
+    --ghost-contrast: #123A6B26;
+    --faint-contrast: #123A6Ba6;
+    --faint-contrast-trans: #123A6Ba6;
+    --mild-contrast: #123A6Bb3;
     --comment-contrast: rgb(0 0 0 / 85%);
-    --good-contrast: rgb(0 0 0 / 78%);
-    --grid-contrast: rgb(0 0 0 / 17%);
+    --good-contrast: #123A6B;
+    --grid-contrast: #123A6B73;
     --button-bg: #f3e600e8;
     --button-text: #0a3a40;
     --cp-play-ink: #FFD300;
+    --cp-hot: #0E7A80;
     --focus-color: #0E7A80;
     --link: #0E7A80;
     --success: #f3e600d8;
-    --deepprevew: #f3e600;
+    --deepprevew: #1C1B20;
 }
 
 /* ====== 強行介入黑暗模式顏色設置 ====== */
@@ -510,6 +512,7 @@
     --button-text: #ff2a38;
     --button-bg: #12070d00;
     --cp-play-ink: #050505;
+    --cp-hot: #4FB0FF;
     color-scheme: dark;
     --ghost-contrast: #ff2a382b;
     --faint-contrast: #ff2a3848;
@@ -521,7 +524,7 @@
     --success: #0b070fab;
     --warning: #2d2b5bab;
     --link: #55ead4;
-    --deepprevew: #000000f6;
+    --deepprevew: #1C1B20;
 }
 
 /* ====== Cyberpunk 2077 B（夜間＝霓虹紫藍） ====== */
@@ -529,14 +532,14 @@
 :root[data-orange-filter][data-color-filter="cyber-b"] .theme-dark * {
     --bg: rgba(5, 2, 9, 0.82);
     --text: #e81fc8;
-    --good-contrast: #e81fc8;
+    --good-contrast: #E000C0;
     --button-bg-hover: #e81fc82b;
     --button-text: #e81fc8;
     --button-bg: #0d0a1600;
     color-scheme: dark;
-    --ghost-contrast: #ff2bd82b;
-    --faint-contrast: #ff2bd848;
-    --mild-contrast: #ff2bd870;
+    --ghost-contrast: #E000C02b;
+    --faint-contrast: #E000C048;
+    --mild-contrast: #E000C070;
     --comment-contrast: #ff2bd87a;
     --grid-contrast: #00e8ff55;
     --focus-color: #ff2bd879;
@@ -544,7 +547,7 @@
     --success: #0a070fab;
     --warning: #2b118cab;
     --link: #00CFE6;
-    --deepprevew: #000000f6;
+    --deepprevew: #1C1B20;
 }
 
 /* ====== 干涉範圍控制 ====== */
@@ -959,12 +962,12 @@
 
 /* 觸摸設備的特殊處理 */
 @media (hover: none) and (pointer: coarse) {
-    :root[data-orange-filter] .theme-dark button:active {
+    :root[data-orange-filter] .theme-dark button:active:not(.note-tab):not(.note-category-tab) {
         background-color: var(--button-bg-hover) !important;
         transition: background-color 0.1s ease !important;
     }
     
-    :root[data-orange-filter] .theme-dark button:not(:active) {
+    :root[data-orange-filter] .theme-dark button:not(:active):not(.note-tab):not(.note-category-tab) {
         background-color: var(--button-bg) !important;
     }
 }
@@ -1008,7 +1011,7 @@
         也不用 border-width 改動，避免任何版面位移。
    ============================================================ */
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) {
     --cp-chamfer: 7px;
     --cp-scanline: repeating-linear-gradient(0deg,
         rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px,
@@ -1029,13 +1032,90 @@
 :root[data-orange-filter][data-color-filter="cyber-a"] .theme-dark,
 :root[data-orange-filter][data-color-filter="cyber-a"].theme-dark,
 :root[data-orange-filter][data-color-filter="cyber-a"] .theme-dark * {
-    --cp-accent: #ff2a38;
-    --cp-accent-2: #4fd8e0;
+    --cp-accent: #4FB0FF;
+    --cp-accent-2: #ff2a38;
     --cp-hover-ink: #55ead4;
     --cp-hover-fill: 55%;
     --cp-hover-bg: transparent;
     --cp-pager-ink: #d8fffb;
     --cp-void: #03080B;
+}
+
+/* ====== Cyberpunk 2077 C（日間＝深藍底／綠色文字與圖示） ====== */
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-light,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-light *,
+:root[data-orange-filter][data-color-filter="cyber-c"] {
+    --bg: #0B2740;
+    --text: #7FD69C;
+    --background: #0B2740ba;
+    --background-color: #0B2740;
+    --ghost-contrast: #7FD69C14;
+    --faint-contrast: #7FD69Ca6;
+    --faint-contrast-trans: #7FD69Ca6;
+    --mild-contrast: #7FD69C66;
+    --comment-contrast: rgb(127 214 156 / 85%);
+    --good-contrast: #57A874;
+    --grid-contrast: #7FD69C33;
+    --button-bg: #0B2740e8;
+    --button-text: #7FD69Cd9;
+    --cp-hot: #57A874;
+    --cp-play-ink: #06253F;
+    --cp-icon: #7FD69C;
+    --focus-color: #57A874;
+    --link: #A2E8B8;
+    --success: #0B2740d8;
+    --warning: #C5003C33;
+    --error: #FF4A5E;
+    --deepprevew: #1C1B20;
+}
+
+/* ====== Cyberpunk 2077 C（夜間＝深藍介面／亮綠字） ====== */
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark * {
+    --bg: rgba(3, 10, 22, 0.82);
+    --text: #6CF0A8;
+    --good-contrast: #2E9BFF;
+    --button-bg-hover: #2E9BFF2b;
+    --button-text: #6CF0A8;
+    --button-bg: #030A1600;
+    --cp-play-ink: #04121A;
+    --cp-hot: #4FB8FF;
+    color-scheme: dark;
+    --ghost-contrast: #2E9BFF2b;
+    --faint-contrast: #2E9BFF48;
+    --mild-contrast: #2E9BFF70;
+    --comment-contrast: #2E9BFF7a;
+    --grid-contrast: #6CF0A855;
+    --focus-color: #2E9BFF79;
+    --text-high-contrast: #9CFCBE;
+    --success: #061224ab;
+    --warning: #C5003C3d;
+    --error: #FF4A5E;
+    --link: #4FB8FF;
+    --deepprevew: #1C1B20;
+}
+
+/* ---------- 強調色：色譜 C ---------- */
+:root[data-orange-filter][data-color-filter="cyber-c"] {
+    --cp-accent: #57A874;
+    --cp-accent-2: #8CB84A;
+    --cp-hover-ink: #06253F;
+    --cp-hover-fill: 88%;
+    --cp-hover-bg: #57A874;
+    --cp-pager-ink: #06253F;
+    --cp-void: #04121A;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-c"].theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark * {
+    --cp-accent: #2E9BFF;
+    --cp-accent-2: #6CF0A8;
+    --cp-hover-ink: #04121A;
+    --cp-hover-fill: 55%;
+    --cp-hover-bg: transparent;
+    --cp-pager-ink: #04121A;
+    --cp-void: #02060F;
 }
 
 /* ---------- 強調色：色譜 B ---------- */
@@ -1052,19 +1132,20 @@
 :root[data-orange-filter][data-color-filter="cyber-b"] .theme-dark,
 :root[data-orange-filter][data-color-filter="cyber-b"].theme-dark,
 :root[data-orange-filter][data-color-filter="cyber-b"] .theme-dark * {
-    --cp-accent: #E000C0;
-    --cp-accent-2: #00CFE6;
+    --cp-accent: #4FB0FF;
+    --cp-accent-2: #E000C0;
     --cp-hover-ink: #ffffff;
     --cp-hover-fill: 55%;
     --cp-hover-bg: transparent;
     --cp-pager-ink: #05000A;
     --cp-play-ink: #050505;
+    --cp-hot: #00E8FF;
     --cp-void: #030008;
 }
 
 /* ---------- 按鈕：45° 切角 + 掃光 + 雙線邊框（border + outline，不依賴陰影） ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye),
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-button {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye, .note-header-row *, .note-tabs-container *, .popup-menu-button),
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-button {
     position: relative;
     border: 1px solid currentColor;
     border-radius: 0;
@@ -1083,8 +1164,8 @@
                 color 0.2s ease, outline-color 0.2s ease, border-color 0.2s ease;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye):hover,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-button:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye, .note-header-row *, .note-tabs-container *, .popup-menu-button):hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-button:hover {
     background-position: -30% 0;
     transform: translateY(-1px);
     background-color: var(--cp-hover-bg, revert) !important;
@@ -1094,52 +1175,52 @@
     outline-offset: -4px;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye):active,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-button:active {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye, .note-header-row *, .note-tabs-container *, .popup-menu-button):active,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-button:active {
     transform: translateY(0) scale(0.985);
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button:disabled,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-button:disabled {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button:disabled,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-button:disabled {
     opacity: 0.45;
     transform: none;
 }
 
 /* ---------- 連結：底線加粗 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) a {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) a {
     text-underline-offset: 2px;
     text-decoration-thickness: 1px;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) a:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) a:hover {
     text-decoration-thickness: 2px;
 }
 
 /* ---------- 輸入框 / 下拉：只改顏色，不改寬度 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) select,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) input:not([type="checkbox"]):not([type="radio"]),
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) textarea {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) select,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) input:not([type="checkbox"]):not([type="radio"]),
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) textarea {
     border-color: var(--cp-accent, currentColor) !important;
     transition: border-color 0.2s ease, outline-color 0.2s ease;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) select:focus,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) input:not([type="checkbox"]):not([type="radio"]):focus,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) textarea:focus {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) select:focus,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) input:not([type="checkbox"]):not([type="radio"]):focus,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) textarea:focus {
     outline: 1px solid var(--cp-accent-2, currentColor) !important;
     outline-offset: 0;
     border-color: var(--cp-accent-2, currentColor) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) :focus-visible {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) :focus-visible {
     outline: 1px solid var(--cp-accent-2, currentColor) !important;
     outline-offset: 2px;
 }
 
 /* ---------- 對話框 / 選單：雙線霓虹框 + HUD 角標 + 掃描線（不依賴陰影） ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .menu,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .popup {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .menu,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .popup {
     border: 1px solid var(--cp-accent, currentColor);
     outline: 1px solid var(--cp-accent-2, currentColor);
     outline-offset: -5px;
@@ -1155,8 +1236,8 @@
 }
 
 /* ---------- 標題：雙色底線（無陰影） ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-title,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-titlebar {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-title,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-titlebar {
     color: var(--cp-accent, currentColor) !important;
     background-image: linear-gradient(90deg, var(--cp-accent, currentColor), transparent 26%) !important;
     background-size: 100% 1px !important;
@@ -1165,20 +1246,20 @@
 }
 
 /* 只對標題文字本身加字距／大寫，避免影響 titlebar 內的按鈕排版 */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-title {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-title {
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 /* ---------- 對話框圖示 / 關閉鈕 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-icon:hover,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-closer:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-icon:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-closer:hover {
     color: var(--cp-accent, currentColor) !important;
     border-color: var(--cp-accent, currentColor) !important;
 }
 
 /* ---------- 對話框關閉鈕：日夜統一外觀，並修正夜間被 display:none 吃掉 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-closer {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-closer {
     display: inline-flex !important;
     visibility: visible !important;
     align-items: center;
@@ -1191,15 +1272,15 @@
     opacity: 1 !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-closer:hover,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-closer:focus-visible {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-closer:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-closer:focus-visible {
     background-color: var(--cp-accent, currentColor) !important;
     color: var(--cp-void, #000) !important;
     border-color: var(--cp-accent, currentColor) !important;
 }
 
 /* ---------- 檔案選單 / 屬性面板 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-menu a {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a {
     border: 1px solid var(--mild-contrast);
     border-radius: 0;
     padding: 0.25em 0.45em;
@@ -1207,8 +1288,8 @@
     transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-menu a:hover,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-menu a:focus-visible {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a:focus-visible {
     background-color: var(--button-bg) !important;
     color: var(--cp-accent, currentColor) !important;
     border-color: var(--cp-accent, currentColor) !important;
@@ -1217,31 +1298,31 @@
     text-decoration: none;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-menu a .icon {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a .icon {
     color: var(--cp-accent, currentColor);
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-menu a:hover .icon {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a:hover .icon {
     color: var(--cp-accent-2, currentColor);
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .menu-separator {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .menu-separator {
     border: 0;
     height: 1px;
     background-color: var(--cp-accent, currentColor);
     opacity: 0.45;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-dialog-properties dt {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-dialog-properties dt {
     color: var(--cp-accent, currentColor);
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-dialog-properties dd {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-dialog-properties dd {
     color: var(--text);
 }
 
 /* 文字型按鈕（例如 Calculate）：不加外框，只給底線 */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button.as-text {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button.as-text {
     background: none !important;
     border: 0 !important;
     padding: 0 0.15em !important;
@@ -1251,12 +1332,12 @@
     clip-path: none;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button.as-text:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button.as-text:hover {
     color: var(--cp-accent-2, currentColor) !important;
 }
 
 /* 密碼欄的眼睛圖示：不加框、不切角，只換顏色（避免位移） */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button.password-eye {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button.password-eye {
     background: none !important;
     border: 0 !important;
     outline: none !important;
@@ -1267,22 +1348,28 @@
     opacity: 0.9;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button.password-eye:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button.password-eye:hover {
     color: var(--cp-accent-2, currentColor) !important;
     background: none !important;
     opacity: 1;
 }
 
 /* ---------- 麵包屑 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) a.breadcrumb {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) a.breadcrumb {
     color: var(--cp-accent, currentColor) !important;
     border: 1px solid var(--cp-accent, currentColor);
     padding: 0 0.4em;
     border-radius: 0;
     text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(
+        5px 0, 100% 0,
+        100% calc(100% - 5px), calc(100% - 5px) 100%,
+        0 100%, 0 5px
+    );
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) a.breadcrumb:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) a.breadcrumb:hover {
     background-color: var(--cp-accent, currentColor);
     color: var(--cp-void, #000) !important;
     border-color: var(--cp-accent, currentColor);
@@ -1290,12 +1377,12 @@
 
 /* ---------- Videos-player 控制列 ---------- */
 /* 播放區底色：日間也維持 Cyberpunk 的深色，不用黃底 */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-tech {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-tech {
     background-color: var(--cp-void, #000) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js {
     --bg: var(--cp-void, #000);
     --button-bg: rgba(0, 0, 0, 0.35);
     --deepprevew: var(--cp-void, #000);
@@ -1305,79 +1392,79 @@
 }
 
 /* 影片預覽的外框容器也換成深色 */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-show:has(video),
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-show:has(video) .showing-container {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show:has(video),
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show:has(video) .showing-container {
     background-color: var(--cp-void, #000) !important;
     background-image: var(--cp-scanline) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-control-bar {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-control-bar {
     background-color: var(--bg) !important;
     border: 1px solid var(--cp-accent, currentColor) !important;
     border-bottom: 0 !important;
     color: var(--cp-accent, currentColor) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-control-bar .vjs-button,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-control-bar .vjs-time-control,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-control-bar .vjs-time-divider {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-control-bar .vjs-button,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-control-bar .vjs-time-control,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-control-bar .vjs-time-divider {
     color: var(--cp-accent, currentColor) !important;
     background-color: transparent !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-control-bar .vjs-button:hover,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-control-bar .vjs-button:focus {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-control-bar .vjs-button:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-control-bar .vjs-button:focus {
     color: var(--cp-accent-2, currentColor) !important;
     background-color: var(--button-bg) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-slider {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-slider {
     background-color: var(--mild-contrast) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-play-progress {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-play-progress {
     background-color: var(--cp-accent, currentColor) !important;
     color: var(--cp-accent, currentColor) !important;
     opacity: 1 !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-load-progress {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-load-progress {
     background-color: var(--cp-accent-2, currentColor) !important;
     opacity: 0.35 !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-big-play-button {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-big-play-button {
     background-color: var(--cp-accent, currentColor) !important;
     color: var(--cp-pager-ink, #fff) !important;
     border-radius: 0 !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-big-play-button:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-big-play-button:hover {
     background-color: var(--cp-accent-2, currentColor) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-menu .vjs-menu-content {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-menu .vjs-menu-content {
     background-color: var(--bg) !important;
     border: 1px solid var(--cp-accent, currentColor) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-menu-item {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-menu-item {
     color: var(--text) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .video-js .vjs-menu-item.vjs-selected {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-menu-item.vjs-selected {
     background-color: var(--cp-accent, currentColor) !important;
     color: var(--cp-pager-ink, #fff) !important;
 }
 
 /* 原生 video 控制列：只能靠 accent-color 微調 */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) video {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) video {
     accent-color: var(--cp-accent, currentColor);
 }
 
 /* ---------- 檔案列：hover 掃光 + 左側 HUD 色條（用背景漸層，不用陰影） ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .entry:hover,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .file-show:hover {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .entry:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show:hover {
     background-image:
         linear-gradient(90deg, var(--cp-accent, currentColor), var(--cp-accent, currentColor)),
         linear-gradient(90deg, rgba(255, 255, 255, 0.09), transparent 72%);
@@ -1387,21 +1474,21 @@
 }
 
 /* ---------- 選取文字 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) ::selection {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) ::selection {
     background: var(--cp-accent, currentColor);
     color: #000;
 }
 
 /* ---------- 分頁：目前頁面用實色頁籤標示 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) #lc-paging-middle > button,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) #paging-middle > button {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) #lc-paging-middle > button,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) #paging-middle > button {
     border: 1px solid var(--mild-contrast);
     background-image: none;
     color: var(--text);
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) #lc-paging-middle > button.toggled,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) #paging-middle > button.toggled {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) #lc-paging-middle > button.toggled,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) #paging-middle > button.toggled {
     background-color: var(--cp-accent) !important;
     color: var(--cp-pager-ink, #fff) !important;
     border: 1px solid var(--cp-accent) !important;
@@ -1410,31 +1497,432 @@
     font-weight: 700;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) #lc-paging > button.toggled,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) #paging > button.toggled {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) #lc-paging > button.toggled,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) #paging > button.toggled {
     border-color: var(--cp-accent) !important;
     color: var(--cp-accent) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    :root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye),
-    :root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .dialog-button {
+    :root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button:not(.dialog-closer, .tree-fab, .tree-close, .tree-starred-icon, .hfs-tree-shell *, .hfs-tree-nav *, #lc-paging *, #paging *, .as-text, .password-eye, .note-header-row *, .note-tabs-container *, .popup-menu-button),
+    :root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-button {
         transition: border-color 0.2s ease, color 0.2s ease;
     }
 }
 /* ---------- 音樂播放器：播放／暫停鍵 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button.mmp-play-pause {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button.mmp-play-pause {
     background-color: transparent !important;
     color: var(--cp-accent) !important;
     border-color: var(--cp-accent) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button.mmp-play-pause.playing {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button.mmp-play-pause.playing {
     background-color: var(--cp-accent) !important;
     color: var(--cp-play-ink, #050505) !important;
     border-color: var(--cp-play-ink, #050505) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) button.mmp-play-pause::before {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) button.mmp-play-pause::before {
     background-color: transparent !important;
+}
+
+/* ---------- Notes 分頁：cyberpunk 切角（四個主題共用） ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .note-tabs-container {
+    border-bottom: 1px solid color-mix(in srgb, var(--cp-hot, var(--cp-accent)) 40%, transparent);
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) :is(.note-tab, .note-category-tab) {
+    border: 1px solid var(--cp-hot, var(--cp-accent)) !important;
+    border-bottom: 1px solid var(--cp-hot, var(--cp-accent)) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--cp-hot, var(--cp-accent)) !important;
+    clip-path: polygon(
+        5px 0, 100% 0,
+        100% calc(100% - 5px), calc(100% - 5px) 100%,
+        0 100%, 0 5px
+    );
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .note-tab {
+    padding: 6px 10px !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) :is(.note-tab, .note-category-tab):not(.note-tab-active, .note-category-tab-active):hover {
+    background: color-mix(in srgb, var(--cp-hot, var(--cp-accent)) 15%, transparent) !important;
+    color: var(--cp-hot, var(--cp-accent)) !important;
+    border-color: var(--cp-hot, var(--cp-accent)) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) :is(.note-tab-active, .note-category-tab-active) {
+    background: var(--cp-hot, var(--cp-accent)) !important;
+    color: var(--cp-play-ink, #ffd300) !important;
+    border-color: var(--cp-hot, var(--cp-accent)) !important;
+}
+
+/* 已選中的 tab：hover 時保持藍底＋深字，不要被 hover 淡底規則蓋掉 */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) :is(.note-tab-active, .note-category-tab-active):hover {
+    background: var(--cp-hot, var(--cp-accent)) !important;
+    color: var(--cp-play-ink, #ffd300) !important;
+    border-color: var(--cp-hot, var(--cp-accent)) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .note-tab-sep {
+    display: none !important;
+}
+
+/* ---------- 筆記星標橫條：跟隨 highlight 色 ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .note-item-starred .note-header-row {
+    background: var(--cp-hot, var(--good-contrast)) !important;
+}
+
+/* ---------- 圖片瀏覽器（Image-browser）底部導覽列：日間用主色 ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .ib-strip-container {
+    background: var(--cp-accent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .ib-strip-container.ib-collapsed {
+    background: var(--cp-accent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .ib-thumb-frame {
+    background: color-mix(in srgb, var(--cp-accent) 45%, #000) !important;
+    border-color: color-mix(in srgb, var(--cp-accent) 70%, #000) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .ib-active .ib-thumb-frame {
+    border-color: var(--bg) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .ib-thumb-name {
+    color: color-mix(in srgb, var(--bg) 72%, transparent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .ib-active .ib-thumb-name {
+    color: var(--bg) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .ib-collapse-tab {
+    background: color-mix(in srgb, var(--cp-accent) 35%, #000) !important;
+    border-color: color-mix(in srgb, var(--bg) 45%, transparent) !important;
+}
+
+/* ---------- A 日間：header（#menu-bar）按鈕改紅色 ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-bar button,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-panel button {
+    color: var(--cp-accent) !important;
+    border-color: var(--cp-accent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-bar button .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-panel button .icon {
+    color: var(--cp-icon, rgba(10, 10, 16, 0.85)) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-bar button:hover .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-panel button:hover .icon {
+    color: var(--cp-play-ink, #ffd300) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-bar button:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-panel button:hover {
+    color: var(--cp-play-ink, #ffd300) !important;
+    border-color: var(--cp-accent) !important;
+}
+
+/* ---------- 圖片瀏覽器／影片瀏覽器：背景灰黑（同檔案圖示調性） ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .main,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .showing-container,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .cover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .video-js .vjs-tech {
+    background-color: #1C1B20 !important;
+}
+
+/* 預覽頂部資訊列維持主題底色，避免深底配深字 */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar {
+    background-color: var(--cp-accent) !important;
+    color: var(--cp-play-ink, #ffd300) !important;
+    border-bottom: 1px solid var(--cp-play-ink, #ffd300) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar .filename,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar .folder,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar .entry-comment,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar .entry-size,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar .entry-ts,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar .label {
+    color: var(--cp-play-ink, #ffd300) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar button,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar .icon {
+    color: var(--cp-play-ink, #ffd300) !important;
+    border-color: var(--cp-play-ink, #ffd300) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar button:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-show .bar button:hover .icon {
+    color: var(--cp-accent) !important;
+    background-color: var(--cp-play-ink, #ffd300) !important;
+}
+
+/* 麵包屑（返回／首頁／資料夾）圖示也用灰黑，跟 header 其他圖示一致 */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #breadcrumb-parent .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #breadcrumb-home .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .breadcrumb .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .breadcrumbs .icon {
+    color: var(--cp-icon, rgba(10, 10, 16, 0.85)) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #breadcrumb-parent:hover .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #breadcrumb-home:hover .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) .breadcrumb:hover .icon {
+    color: var(--cp-play-ink, #ffd300) !important;
+}
+
+/* Full / Sync / Pages / Notes / Radio 這些用字符當圖示的按鈕：圖示轉灰黑，標籤維持紅 */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-bar button > span:first-child,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-panel button > span:first-child {
+    color: var(--cp-icon, rgba(10, 10, 16, 0.85)) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-bar button:hover > span:first-child,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-c"]) body:not(.theme-dark) #menu-panel button:hover > span:first-child {
+    color: var(--cp-play-ink, #ffd300) !important;
+}
+
+/* ---------- Tree-nav：目前目錄高亮（黑底 -> 主色底） ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .tree-row.current .tree-row-main {
+    background: var(--cp-accent) !important;
+    color: var(--bg) !important;
+    border-radius: 3px;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .tree-row.current:hover .tree-row-main {
+    background: var(--cp-accent) !important;
+    color: var(--bg) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .tree-starred-row.current .tree-starred-main {
+    background: var(--cp-accent) !important;
+    color: var(--bg) !important;
+    border-radius: 3px;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .tree-starred-row.current .tree-starred-icon {
+    color: var(--bg) !important;
+}
+
+/* ====== Cyberpunk 2077 C：濾鏡日夜切換 ====== */
+:root[data-color-filter="cyber-c"] {
+    --filter-brightness: 1.00;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] {
+    --orange-filter: url(#orange8bitDay);
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark *,
+:root[data-orange-filter][data-color-filter="cyber-c"].theme-dark {
+    --orange-filter: url(#orange8bitNight);
+}
+
+/* ---------- C 的點綴：草綠副色 + 紅色危險色 ---------- */
+:root[data-orange-filter][data-color-filter="cyber-c"] {
+    --cp-accent-2: #8CB84A;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-c"].theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark * {
+    --cp-accent-2: #8CC44E;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] .dialog-closer,
+:root[data-orange-filter][data-color-filter="cyber-c"] .note-delete-btn,
+:root[data-orange-filter][data-color-filter="cyber-c"] .tree-close {
+    color: #C5003C !important;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark .dialog-closer,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark .note-delete-btn,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark .tree-close {
+    color: #FF4A5E !important;
+}
+
+/* ---------- C 夜間：音樂播放鍵（亮綠底 + 深藍三角） ---------- */
+:root[data-orange-filter][data-color-filter="cyber-c"] body.theme-dark button.mmp-play-pause,
+:root[data-orange-filter][data-color-filter="cyber-c"] body.theme-dark button.mmp-play-pause.playing {
+    background-color: #6CF0A8 !important;
+    color: #0B2740 !important;
+    border-color: #0B2740 !important;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] body.theme-dark button.mmp-play-pause::before {
+    background-color: transparent !important;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] body.theme-dark button.mmp-play-pause:hover {
+    background-color: #8CF8BC !important;
+    color: #0B2740 !important;
+}
+
+/* C 夜間：暫停狀態（透明底 + 綠色外框 + 綠色三角） */
+:root[data-orange-filter][data-color-filter="cyber-c"] body.theme-dark button.mmp-play-pause:not(.playing) {
+    background-color: transparent !important;
+    color: #6CF0A8 !important;
+    border-color: #6CF0A8 !important;
+    outline-color: #6CF0A8 !important;
+}
+
+/* ---------- 卡片上的 Menu 按鈕：保留 cyberpunk 切角外框（不改 absolute 定位） ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .popup-menu-button {
+    border: 1px solid currentColor !important;
+    border-radius: 0 !important;
+    clip-path: polygon(
+        4px 0, 100% 0,
+        100% calc(100% - 4px), calc(100% - 4px) 100%,
+        0 100%, 0 4px
+    );
+    background-image: linear-gradient(115deg,
+        transparent 38%, rgba(255, 255, 255, 0.22) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-position: 130% 0;
+    background-repeat: no-repeat;
+    padding: 0 4px;
+    transition: background-position 0.4s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .popup-menu-button:hover {
+    background-color: var(--cp-hover-bg, transparent) !important;
+    color: var(--cp-hover-ink, currentColor) !important;
+    border-color: var(--cp-accent, currentColor) !important;
+    background-position: -30% 0;
+}
+
+/* ---------- 對話框的類型圖示：套用 header 按鈕的切角外框 ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog-icon.dialog-type {
+    border: 1px solid currentColor !important;
+    border-radius: 0 !important;
+    clip-path: polygon(
+        3px 0, 100% 0,
+        100% calc(100% - 3px), calc(100% - 3px) 100%,
+        0 100%, 0 3px
+    );
+    background-image: linear-gradient(115deg,
+        transparent 38%, rgba(255, 255, 255, 0.22) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-position: 130% 0;
+    background-repeat: no-repeat;
+    padding: 0 2px;
+    box-sizing: border-box;
+}
+
+/* ---------- 檔案／資料夾選單按鈕：沿用 header 按鈕的切角外框 + 掃光 ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a {
+    border-radius: 0 !important;
+    clip-path: polygon(
+        7px 0, 100% 0,
+        100% calc(100% - 7px), calc(100% - 7px) 100%,
+        0 100%, 0 7px
+    );
+    background-image: linear-gradient(115deg,
+        transparent 38%, rgba(255, 255, 255, 0.18) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-position: 130% 0;
+    background-repeat: no-repeat;
+    transition: border-color 0.15s ease, background-color 0.15s ease,
+                color 0.15s ease, background-position 0.4s ease;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a:hover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a:focus-visible {
+    background-position: -30% 0;
+}
+
+/* ---------- 選單按鈕：高度減三分一（42.5px → 28px） ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a {
+    height: 28px !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    align-items: center;
+    overflow: hidden;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .file-menu a .icon {
+    font-size: 0.78em !important;
+    line-height: 1 !important;
+}
+
+/* ---------- 對話框：陰影改紅、關閉不透明介面上的 blur ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .dialog {
+    box-shadow: 4px 6px 5px 0 var(--cp-shadow, #00000060) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* ---------- 對話框陰影色：各色譜 / 日夜各自的對比色 ---------- */
+:root[data-orange-filter][data-color-filter="cyber-a"] {
+    --cp-shadow: #c5003c60;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-a"].theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-a"] .theme-dark {
+    --cp-shadow: #ff2a3860;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-b"] {
+    --cp-shadow: #0E7A8060;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-b"].theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-b"] .theme-dark {
+    --cp-shadow: #E000C060;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"] {
+    --cp-shadow: #57A87460;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-c"].theme-dark,
+:root[data-orange-filter][data-color-filter="cyber-c"] .theme-dark {
+    --cp-shadow: #2E9BFF60;
+}
+
+/* ---------- A 夜間：圖示與框線走藍，文字保持紅 ---------- */
+:root[data-orange-filter][data-color-filter="cyber-a"] .theme-dark .icon {
+    color: #4FB0FF !important;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-a"] .theme-dark #breadcrumb-parent,
+:root[data-orange-filter][data-color-filter="cyber-a"] .theme-dark #breadcrumb-home {
+    color: #4FB0FF !important;
+}
+
+/* ---------- B 夜間：圖示與框線走藍，文字保持洋紅 ---------- */
+:root[data-orange-filter][data-color-filter="cyber-b"] .theme-dark .icon {
+    color: #4FB0FF !important;
+}
+
+:root[data-orange-filter][data-color-filter="cyber-b"] .theme-dark #breadcrumb-parent,
+:root[data-orange-filter][data-color-filter="cyber-b"] .theme-dark #breadcrumb-home {
+    color: #4FB0FF !important;
+}
+
+/* ---------- A / B 夜間：樹狀目錄「目前資料夾」高亮上的資料夾圖示改黑 ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-row.current .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-starred-row.current .icon {
+    color: var(--cp-void, #000) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-row.current .tree-name,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-starred-row.current .tree-name {
+    color: var(--cp-void, #000) !important;
 }
