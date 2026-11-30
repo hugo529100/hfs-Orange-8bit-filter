@@ -1917,12 +1917,73 @@
 }
 
 /* ---------- A / B 夜間：樹狀目錄「目前資料夾」高亮上的資料夾圖示改黑 ---------- */
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-row.current .icon,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-starred-row.current .icon {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .theme-dark .tree-row.current .icon,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .theme-dark .tree-starred-row.current .icon {
     color: var(--cp-void, #000) !important;
 }
 
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-row.current .tree-name,
-:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"]) .theme-dark .tree-starred-row.current .tree-name {
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .theme-dark .tree-row.current .tree-name,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .theme-dark .tree-starred-row.current .tree-name {
     color: var(--cp-void, #000) !important;
+}
+
+/* ---------- A / B 夜間：預覽背景純黑、頂欄反轉（暗底亮字） ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .main,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .showing-container,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .cover,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .video-js,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .video-js .vjs-tech {
+    background-color: #000 !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar {
+    background-color: var(--cp-void, #000) !important;
+    color: var(--cp-accent) !important;
+    border-bottom: 1px solid var(--cp-accent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar .filename,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar .folder,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar .entry-comment,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar .entry-size,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar .entry-ts,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar .label {
+    color: var(--cp-accent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar button,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar .icon {
+    color: var(--cp-accent) !important;
+    border-color: var(--cp-accent) !important;
+    background-color: transparent !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar button:hover {
+    background-color: var(--cp-accent) !important;
+    color: var(--cp-void, #000) !important;
+    border-color: var(--cp-accent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .file-show .bar button:hover .icon {
+    color: var(--cp-void, #000) !important;
+}
+
+/* A / B 夜間：預覽底色變數改純黑（連 ID 選擇器的預覽層一起吃） */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]).theme-dark,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .theme-dark,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) .theme-dark * {
+    --deepprevew: #000;
+}
+
+/* ---------- 夜間 Notes：封面文字改亮色、時間／作者標籤不透明 ---------- */
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .note-cover-text {
+    color: var(--cp-accent) !important;
+}
+
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .note-meta,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .note-ts,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .note-author,
+:root[data-orange-filter]:is([data-color-filter="cyber-a"], [data-color-filter="cyber-b"], [data-color-filter="cyber-c"]) body.theme-dark .note-item.note-item-editing .note-meta {
+    opacity: 1 !important;
 }
